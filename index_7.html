@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shoichi Shikita — Designer & Developer</title>
+<meta name="description" content="A designer-developer based in Osaka, working at the intersection of typography, code, and slow craft." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap"
+  rel="stylesheet"
+/>
+<style>
+/* ===== Reset & Base ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0c0a0c;
+  --bg-2: #07060a;
+  --ink: #ddd5d8;
+  --ink-2: #968890;
+  --ink-3: #6a5d63;
+  --rule: #2a242a;
+  --accent: #b88a8e;
+  --accent-2: #c9a961;
+  --font-serif: 'Fraunces', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'Inter', -apple-system, system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+a { color: inherit; text-decoration: none; }
+img, svg { display: block; max-width: 100%; }
+
+/* ===== Layout ===== */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== Top Bar ===== */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 20px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+.topbar a, .topbar span { pointer-events: auto; }
+.logo {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.nav {
+  display: flex;
+  gap: 32px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.nav a { opacity: 0.7; transition: opacity 0.2s; }
+.nav a:hover { opacity: 1; }
+
+/* ===== Hero ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 120px 0 60px;
+  position: relative;
+}
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 32px;
+}
+.hero-eyebrow .dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 8px;
+  vertical-align: middle;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.hero-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(48px, 9vw, 144px);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  margin-bottom: 40px;
+}
+.hero-title em { font-style: italic; font-weight: 400; color: var(--accent); }
+.hero-meta {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: end;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+.hero-desc { max-width: 520px; font-size: 15px; color: var(--ink-2); line-height: 1.7; }
+.hero-info { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-align: right; color: var(--ink-3); }
+.hero-info-item { display: flex; gap: 12px; justify-content: flex-end; margin-bottom: 6px; }
+.hero-info-item span:first-child { color: var(--ink-3); opacity: 0.6; }
+.hero-info-item span:last-child { color: var(--ink-2); }
+.scroll-indicator {
+  position: absolute;
+  bottom: 60px; right: 32px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--ink-3);
+  transform: rotate(90deg);
+  transform-origin: right center;
+}
+
+/* ===== Marquee ===== */
+.marquee {
+  overflow: hidden;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 24px 0;
+  background: var(--bg-2);
+  position: relative;
+  z-index: 2;
+}
+.marquee-track {
+  display: flex;
+  gap: 48px;
+  animation: scroll 36s linear infinite;
+  white-space: nowrap;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 32px;
+  color: var(--ink-2);
+}
+.marquee-track .dot { color: var(--accent); font-style: normal; }
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ===== Section ===== */
+.section { padding: 120px 0; position: relative; z-index: 2; }
+.section-header { margin-bottom: 64px; }
+.section-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(36px, 6vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.section-title em { font-style: italic; }
+
+/* ===== Work — Bento Grid ===== */
+.bento { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+@media (max-width: 768px) { .bento { grid-template-columns: 1fr; } }
+
+.work {
+  position: relative;
+  background: var(--bg-2);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: transform 0.4s ease, border-color 0.4s ease;
+  display: flex;
+  flex-direction: column;
+}
+.work:hover { transform: translateY(-4px); border-color: var(--accent); }
+.work-cover { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg); }
+.work-cover-svg { width: 100%; height: 100%; transition: transform 0.6s ease; }
+.work:hover .work-cover-svg { transform: scale(1.04); }
+.work-cover-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 20px;
+  background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.7) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.work:hover .work-cover-overlay { opacity: 1; }
+.work-cta { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); }
+.work-num {
+  position: absolute;
+  top: 16px; left: 16px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--ink-2);
+  background: rgba(0,0,0,0.7);
+  padding: 4px 10px;
+  border-radius: 99px;
+  backdrop-filter: blur(8px);
+}
+.work-num em { color: var(--accent); font-style: normal; }
+.work-body { padding: 28px 24px 28px; display: flex; flex-direction: column; gap: 12px; }
+.work-title { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 28px; letter-spacing: -0.02em; line-height: 1.1; }
+.work-title .accent { color: var(--accent); }
+.work-desc { font-size: 13px; line-height: 1.6; color: var(--ink-2); max-width: 520px; }
+.work-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.work-tags span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  background: rgba(184,138,142,0.06);
+  border: 0.5px solid var(--rule);
+  padding: 3px 9px;
+  border-radius: 99px;
+}
+.work-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  margin-top: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+.work-links a { color: var(--accent); transition: color 0.2s; }
+.work-links a:hover { color: var(--accent-2); }
+.work-links .sep { color: var(--ink-3); opacity: 0.5; }
+
+/* ===== About ===== */
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+@media (max-width: 768px) { .about { grid-template-columns: 1fr; gap: 40px; } }
+.about-text { font-family: var(--font-serif); font-weight: 300; font-size: 22px; line-height: 1.5; color: var(--ink); }
+.about-text em { font-style: italic; color: var(--accent); }
+.about-meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; }
+.about-meta dl { display: grid; grid-template-columns: 100px 1fr; gap: 12px 24px; }
+.about-meta dt { color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.12em; }
+.about-meta dd { color: var(--ink); }
+
+/* ===== Services ===== */
+.services-section {
+  padding: 120px 0;
+  position: relative;
+  z-index: 2;
+  background: var(--bg);
+}
+.services-list { display: grid; grid-template-columns: 1fr; gap: 0; }
+.service-item {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  align-items: start;
+  gap: 1.5rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+  cursor: default;
+  transition: background 0.15s, padding 0.15s;
+}
+.service-item:first-child { border-top: 1px solid var(--rule); }
+.service-item:hover {
+  background: rgba(184,138,142,0.05);
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  margin-left: -0.5rem;
+  margin-right: -0.5rem;
+}
+.service-index { font-family: var(--font-mono); font-size: 0.65rem; color: var(--ink-3); padding-top: 0.3rem; }
+.service-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.service-name em { font-style: italic; font-weight: 300; color: var(--accent); }
+.service-desc { font-size: 0.75rem; color: var(--ink-2); line-height: 1.7; max-width: 520px; margin-bottom: 1rem; }
+.service-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.svc-tag {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--rule);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.svc-tag.filled { background: rgba(184,138,142,0.1); border-color: var(--accent); color: var(--accent); }
+.service-deliverables { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.2rem; }
+.service-deliverable { font-size: 0.68rem; color: var(--ink-3); display: flex; align-items: center; gap: 0.5rem; }
+.service-deliverable::before { content: '→'; color: var(--ink-3); opacity: 0.5; font-size: 0.6rem; }
+.service-price { text-align: right; padding-top: 0.2rem; min-width: 120px; }
+.price-label { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.15em; color: var(--ink-3); text-transform: uppercase; margin-bottom: 0.3rem; }
+.price-value { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1; color: var(--accent-2); }
+.price-note { font-family: var(--font-mono); font-size: 0.6rem; color: var(--ink-3); margin-top: 0.3rem; line-height: 1.5; }
+.services-note {
+  margin-top: 3rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.services-note-label { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
+.services-note-text { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-2); line-height: 1.6; }
+.services-note-cta {
+  margin-left: auto;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--accent);
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 1px;
+  transition: opacity 0.15s;
+}
+.services-note-cta:hover { opacity: 0.5; }
+@media (max-width: 600px) {
+  .service-item { grid-template-columns: 2rem 1fr; }
+  .service-price { grid-column: 2; text-align: left; margin-top: 1rem; }
+  .services-note { flex-direction: column; align-items: flex-start; }
+  .services-note-cta { margin-left: 0; }
+}
+
+/* ===== Contact ===== */
+.contact {
+  padding: 120px 0;
+  border-top: 1px solid var(--rule);
+  background: var(--bg-2);
+  position: relative;
+  z-index: 2;
+}
+.contact-inner { max-width: 800px; }
+.contact-eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 24px; }
+.contact-title { font-family: var(--font-serif); font-weight: 300; font-size: clamp(40px, 8vw, 96px); line-height: 1; letter-spacing: -0.03em; margin-bottom: 16px; }
+.contact-title em { font-style: italic; color: var(--accent); }
+.contact-sub { font-size: 14px; color: var(--ink-2); margin-bottom: 56px; line-height: 1.6; }
+.contact-sub a { color: var(--accent); border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+.contact-sub a:hover { border-color: var(--accent); }
+
+.contact-form { display: flex; flex-direction: column; gap: 0; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+@media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } }
+.form-field {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--rule);
+  margin: -1px 0 0 -1px;
+  padding: 20px 24px;
+  position: relative;
+  transition: border-color 0.2s;
+}
+.form-field:focus-within { border-color: var(--accent); z-index: 1; }
+.form-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
+.form-label .req { color: var(--accent); margin-left: 2px; }
+.form-input, .form-select, .form-textarea {
+  background: transparent; border: none; outline: none;
+  color: var(--ink); font-family: var(--font-sans); font-size: 15px;
+  line-height: 1.5; width: 100%; resize: none;
+  appearance: none; -webkit-appearance: none;
+}
+.form-input::placeholder, .form-textarea::placeholder { color: var(--ink-3); }
+.form-textarea { min-height: 140px; }
+
+/* Custom dropdown */
+.custom-select { position: relative; width: 100%; }
+.custom-select-trigger {
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; user-select: none;
+  font-family: var(--font-sans); font-size: 15px; color: var(--ink-3);
+  transition: color 0.15s;
+}
+.custom-select-trigger.selected { color: var(--ink); }
+.custom-select-arrow {
+  font-family: var(--font-mono); font-size: 10px; color: var(--ink-3);
+  transition: transform 0.25s ease, color 0.15s;
+  flex-shrink: 0; margin-left: 8px;
+}
+.custom-select.open .custom-select-arrow { transform: rotate(180deg); color: var(--accent); }
+.custom-select-dropdown {
+  position: absolute;
+  top: calc(100% + 24px); left: -24px;
+  width: calc(100% + 48px);
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  z-index: 50;
+  display: none;
+  overflow: hidden;
+}
+.custom-select.open .custom-select-dropdown { display: block; }
+.custom-select-option {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em;
+  color: var(--ink-2);
+  cursor: pointer;
+  border-bottom: 1px solid var(--rule);
+  transition: background 0.12s, color 0.12s;
+  position: relative;
+}
+.custom-select-option:last-child { border-bottom: none; }
+.custom-select-option:hover { background: rgba(184,138,142,0.08); color: var(--ink); }
+.custom-select-option.active { color: var(--accent); }
+.custom-select-option.active::after { content: '✦'; font-size: 10px; color: var(--accent); }
+/* hidden real input */
+.custom-select-input { display: none; }
+.form-submit-row {
+  display: flex; align-items: center; justify-content: space-between;
+  border: 1px solid var(--rule); margin: -1px 0 0 -1px;
+  padding: 24px; gap: 24px;
+}
+.form-note { font-family: var(--font-mono); font-size: 10px; color: var(--ink-3); line-height: 1.6; }
+.form-btn {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--bg); background: var(--ink);
+  border: none; padding: 14px 32px; cursor: pointer;
+  transition: background 0.2s; white-space: nowrap; flex-shrink: 0;
+}
+.form-btn:hover { background: var(--accent); }
+.form-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.form-success {
+  display: none; padding: 24px; border: 1px solid var(--accent);
+  font-family: var(--font-mono); font-size: 12px;
+  color: var(--accent); letter-spacing: 0.08em; margin-top: 1rem;
+}
+.form-success.show { display: block; }
+
+/* ===== Footer ===== */
+.footer {
+  padding: 40px 0;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  position: relative;
+  z-index: 2;
+}
+.footer-inner { display: flex; justify-content: space-between; }
+
+/* ===== Mobile ===== */
+@media (max-width: 640px) {
+  .container { padding: 0 20px; }
+  .topbar { padding: 16px 20px; }
+  .nav { gap: 16px; font-size: 10px; }
+  .hero-meta { grid-template-columns: 1fr; }
+  .hero-info { text-align: left; }
+  .hero-info-item { justify-content: flex-start; }
+  .marquee-track { font-size: 24px; gap: 32px; }
+}
+
+/* ===== Reveal ===== */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ===== Top Bar ===== -->
+<header class="topbar">
+  <a href="#" class="logo">shoichi.studio</a>
+  <nav class="nav">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="container">
+    <p class="hero-eyebrow"><span class="dot"></span>Available for select projects · 2026</p>
+    <h1 class="hero-title">
+      Designer<br />
+      &amp; <em>developer</em><br />
+      in Osaka.
+    </h1>
+    <div class="hero-meta">
+      <p class="hero-desc">
+        I build small, considered things at the intersection of typography,
+        code, and slow craft. Currently focused on tools and editorial
+        interfaces for the AI era.
+      </p>
+      <div class="hero-info">
+        <div class="hero-info-item"><span>LOC</span><span>Osaka, JP</span></div>
+        <div class="hero-info-item"><span>YEAR</span><span>2026</span></div>
+        <div class="hero-info-item"><span>STATUS</span><span>Open to work</span></div>
+      </div>
+    </div>
+  </div>
+  <span class="scroll-indicator">SCROLL ↓</span>
+</section>
+
+<!-- ===== Marquee ===== -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Web Design</span><span class="dot">✦</span>
+    <span>Front-end</span><span class="dot">✦</span>
+    <span>AI Tools</span><span class="dot">✦</span>
+    <span>Editorial</span><span class="dot">✦</span>
+    <span>Typography</span><span class="dot">✦</span>
+    <span>Web Design</span><span class="dot">✦</span>
+    <span>Front-end</span><span class="dot">✦</span>
+    <span>AI Tools</span><span class="dot">✦</span>
+    <span>Editorial</span><span class="dot">✦</span>
+    <span>Typography</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- ===== Selected Work ===== -->
+<section class="section" id="work">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">/ 01 — Selected Work</span>
+      <h2 class="section-title">Recent <em>projects</em></h2>
+    </div>
+    <div class="bento">
+
+      <!-- Work 1: PromptDeck -->
+      <a class="work reveal" href="https://prompt-deck-nqti.vercel.app/" target="_blank" rel="noopener">
+        <div class="work-cover">
+          <span class="work-num"><em>001</em> / Featured</span>
+          <svg class="work-cover-svg" viewBox="0 0 600 375" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="pdBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#0c0a0c"/>
+                <stop offset="1" stop-color="#19151b"/>
+              </linearGradient>
+              <linearGradient id="pdAccent" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#b88a8e"/>
+                <stop offset="1" stop-color="#8e5e64"/>
+              </linearGradient>
+            </defs>
+            <rect width="600" height="375" fill="url(#pdBg)"/>
+            <g stroke="#2a242a" stroke-width="0.5" opacity="0.5">
+              <line x1="0" y1="50" x2="600" y2="50"/>
+              <line x1="0" y1="100" x2="600" y2="100"/>
+              <line x1="150" y1="0" x2="150" y2="375"/>
+              <line x1="450" y1="0" x2="450" y2="375"/>
+            </g>
+            <g>
+              <rect x="20" y="80" width="110" height="14" rx="2" fill="#19151b"/>
+              <rect x="20" y="80" width="3" height="14" fill="#b88a8e"/>
+              <rect x="32" y="84" width="70" height="6" rx="1" fill="#968890"/>
+              <rect x="20" y="104" width="110" height="14" rx="2" fill="#19151b" opacity="0.5"/>
+              <rect x="32" y="108" width="60" height="6" rx="1" fill="#968890" opacity="0.6"/>
+              <rect x="20" y="128" width="110" height="14" rx="2" fill="#19151b" opacity="0.5"/>
+              <rect x="32" y="132" width="80" height="6" rx="1" fill="#968890" opacity="0.6"/>
+            </g>
+            <rect x="170" y="70" width="260" height="240" rx="6" fill="#19151b" stroke="#2a242a"/>
+            <text x="180" y="92" font-family="JetBrains Mono" font-size="10" fill="#ddd5d8">prompt.md</text>
+            <rect x="180" y="100" width="240" height="0.5" fill="#2a242a"/>
+            <g font-family="JetBrains Mono" font-size="9">
+              <text x="180" y="120" fill="#968890">あなたは</text>
+              <text x="222" y="120" fill="#b88a8e">{役割}</text>
+              <text x="252" y="120" fill="#968890">の専門家です。</text>
+              <text x="180" y="138" fill="#b88a8e">{テーマ}</text>
+              <text x="218" y="138" fill="#968890">について、以下の</text>
+              <text x="180" y="156" fill="#968890">形式で答えてください。</text>
+              <text x="180" y="184" fill="#968890" opacity="0.6">- ポイント1</text>
+              <text x="180" y="202" fill="#968890" opacity="0.6">- ポイント2</text>
+              <text x="180" y="220" fill="#968890" opacity="0.6">- 具体例</text>
+            </g>
+            <g>
+              <text x="465" y="92" font-family="JetBrains Mono" font-size="9" fill="#6a5d63">VARS</text>
+              <rect x="465" y="100" width="115" height="22" rx="3" fill="#0c0a0c" stroke="#2a242a"/>
+              <text x="471" y="114" font-family="JetBrains Mono" font-size="8" fill="#b88a8e">{役割}</text>
+              <rect x="465" y="130" width="115" height="22" rx="3" fill="#0c0a0c" stroke="#2a242a"/>
+              <text x="471" y="144" font-family="JetBrains Mono" font-size="8" fill="#b88a8e">{テーマ}</text>
+              <rect x="465" y="280" width="115" height="28" rx="4" fill="url(#pdAccent)"/>
+              <text x="522" y="299" font-family="Inter" font-weight="500" font-size="11" fill="#0c0a0c" text-anchor="middle">▶ Run</text>
+            </g>
+            <g opacity="0.5">
+              <circle cx="20" cy="350" r="3" fill="#b88a8e"/>
+              <text x="30" y="354" font-family="JetBrains Mono" font-size="9" fill="#968890">Gemini 2.5 Flash · localhost</text>
+            </g>
+          </svg>
+          <div class="work-cover-overlay">
+            <span></span>
+            <span class="work-cta">Open ↗</span>
+          </div>
+        </div>
+        <div class="work-body">
+          <h3 class="work-title">Prompt<span class="accent">Deck</span></h3>
+          <p class="work-desc">ブラウザだけで完結するAIプロンプト管理ツール。Gemini / Claude / OpenAI を切り替えながら実行でき、変数・履歴・バージョン管理を備える。コマンドパレットとキーボード駆動の体験を重視。</p>
+          <div class="work-tags">
+            <span>React 19</span><span>TypeScript</span><span>Vite</span><span>Tailwind</span><span>AI</span>
+          </div>
+          <div class="work-links">
+            <span style="color: var(--ink-3); opacity: 0.6;">→</span>
+            <span>Live demo</span>
+            <span class="sep">·</span>
+            <span>2026</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Work 2: shoichi.studio -->
+      <a class="work reveal" href="#" style="cursor: default;" onclick="event.preventDefault()">
+        <div class="work-cover">
+          <span class="work-num"><em>002</em> / Studio</span>
+          <svg class="work-cover-svg" viewBox="0 0 600 375" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="ssBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#0c0a0c"/>
+                <stop offset="1" stop-color="#07060a"/>
+              </linearGradient>
+            </defs>
+            <rect width="600" height="375" fill="url(#ssBg)"/>
+            <text x="300" y="190" font-family="Fraunces" font-style="italic" font-weight="300" font-size="120" fill="#ddd5d8" text-anchor="middle" letter-spacing="-4">Studio.</text>
+            <line x1="120" y1="240" x2="480" y2="240" stroke="#2a242a" stroke-width="0.5"/>
+            <g font-family="JetBrains Mono" font-size="9" fill="#6a5d63" letter-spacing="2">
+              <text x="120" y="260">SHOICHI.STUDIO</text>
+              <text x="480" y="260" text-anchor="end">EST. 2026</text>
+            </g>
+            <text x="300" y="315" font-family="Fraunces" font-size="20" fill="#b88a8e" text-anchor="middle">✦</text>
+            <g stroke="#b88a8e" stroke-width="0.5" fill="none" opacity="0.6">
+              <path d="M 30 60 L 30 30 L 60 30"/>
+              <path d="M 540 30 L 570 30 L 570 60"/>
+              <path d="M 570 315 L 570 345 L 540 345"/>
+              <path d="M 60 345 L 30 345 L 30 315"/>
+            </g>
+            <text x="300" y="50" font-family="JetBrains Mono" font-size="9" fill="#968890" text-anchor="middle" letter-spacing="3">/ DESIGNER &amp; DEVELOPER</text>
+          </svg>
+          <div class="work-cover-overlay">
+            <span></span>
+            <span class="work-cta">You're here ●</span>
+          </div>
+        </div>
+        <div class="work-body">
+          <h3 class="work-title">shoichi<span class="accent">.studio</span></h3>
+          <p class="work-desc">このサイト自身。Brutalist editorialの方向で、ノイズテクスチャ、Fraunces＋JetBrains Monoの組み合わせ、bento gridを使った構成。素のHTML/CSS/JSで、Vercelにデプロイ。</p>
+          <div class="work-tags">
+            <span>HTML</span><span>CSS</span><span>JS</span><span>Editorial</span><span>Self-referential</span>
+          </div>
+          <div class="work-links">
+            <span style="color: var(--ink-3); opacity: 0.6;">→</span>
+            <span>You're already here</span>
+            <span class="sep">·</span>
+            <span>2026</span>
+          </div>
+        </div>
+      </a>
+
+
+      <!-- Work 3: KURO COFFEE -->
+      <a class="work reveal" href="https://cafe-eight-beige.vercel.app" target="_blank" rel="noopener">
+        <div class="work-cover">
+          <span class="work-num"><em>003</em> / Client Work</span>
+          <svg class="work-cover-svg" viewBox="0 0 600 375" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="cafeBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#0e0b08"/>
+                <stop offset="1" stop-color="#1c140c"/>
+              </linearGradient>
+              <linearGradient id="cafeOverlay" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="rgba(14,11,8,0.2)"/>
+                <stop offset="1" stop-color="rgba(14,11,8,0.92)"/>
+              </linearGradient>
+            </defs>
+            <!-- 背景全面 -->
+            <rect width="600" height="375" fill="url(#cafeBg)"/>
+            <!-- テクスチャ的なノイズ dots -->
+            <g fill="#3d2e1e" opacity="0.12">
+              <circle cx="80" cy="60" r="1.5"/><circle cx="160" cy="40" r="1"/><circle cx="240" cy="70" r="1.5"/>
+              <circle cx="360" cy="50" r="1"/><circle cx="480" cy="65" r="1.5"/><circle cx="540" cy="35" r="1"/>
+              <circle cx="120" cy="150" r="1"/><circle cx="200" cy="130" r="1.5"/><circle cx="440" cy="140" r="1"/>
+              <circle cx="520" cy="160" r="1.5"/><circle cx="60" cy="200" r="1"/><circle cx="560" cy="190" r="1.5"/>
+            </g>
+            <!-- NAVバー -->
+            <rect x="0" y="0" width="600" height="40" fill="rgba(14,11,8,0.7)"/>
+            <text x="32" y="25" font-family="serif" font-style="italic" font-size="16" fill="#e8ddd0" letter-spacing="3">Kuro Coffee</text>
+            <text x="370" y="24" font-family="JetBrains Mono" font-size="9" fill="#a0907e" letter-spacing="2">About</text>
+            <text x="420" y="24" font-family="JetBrains Mono" font-size="9" fill="#a0907e" letter-spacing="2">Menu</text>
+            <text x="472" y="24" font-family="JetBrains Mono" font-size="9" fill="#a0907e" letter-spacing="2">Access</text>
+            <line x1="0" y1="40" x2="600" y2="40" stroke="#2a2018" stroke-width="0.5"/>
+            <!-- eyebrow -->
+            <text x="32" y="80" font-family="JetBrains Mono" font-size="9" fill="#c9a961" letter-spacing="3">Specialty Coffee · Osaka Horie · Est. 2021</text>
+            <!-- メインタイポ：画面いっぱいに -->
+            <text x="28" y="158" font-family="serif" font-style="italic" font-weight="300" font-size="76" fill="#e8ddd0" letter-spacing="-2">Black</text>
+            <text x="28" y="230" font-family="serif" font-style="italic" font-weight="300" font-size="76" fill="#e8ddd0" letter-spacing="-2">is a</text>
+            <text x="28" y="302" font-family="serif" font-style="italic" font-weight="300" font-size="76" fill="#c9a961" letter-spacing="-2">colour.</text>
+            <!-- 右下：メタ情報 -->
+            <line x1="380" y1="260" x2="580" y2="260" stroke="#2a2018" stroke-width="0.5"/>
+            <text x="380" y="278" font-family="JetBrains Mono" font-size="9" fill="#a0907e" letter-spacing="1">Single Origin</text>
+            <text x="380" y="294" font-family="JetBrains Mono" font-size="9" fill="#a0907e" letter-spacing="1">Hand Drip</text>
+            <text x="380" y="310" font-family="JetBrains Mono" font-size="9" fill="#a0907e" letter-spacing="1">Mon–Sun 08:00–19:00</text>
+            <!-- CTA -->
+            <text x="380" y="338" font-family="JetBrains Mono" font-size="9" fill="#c9a961" letter-spacing="2">メニューを見る →</text>
+            <line x1="380" y1="342" x2="492" y2="342" stroke="#c9a961" stroke-width="0.5"/>
+          </svg>
+          <div class="work-cover-overlay">
+            <span></span>
+            <span class="work-cta">Open ↗</span>
+          </div>
+        </div>
+        <div class="work-body">
+          <h3 class="work-title">Kuro <span class="accent">Coffee</span></h3>
+          <p class="work-desc">大阪・堀江のスペシャルティコーヒーショップのランディングページ。ダークトーンとセリフ体タイポグラフィで、豆の世界観を表現。</p>
+          <div class="work-tags">
+            <span>HTML</span><span>CSS</span><span>JS</span><span>LP</span><span>Editorial</span>
+          </div>
+          <div class="work-links">
+            <span style="color: var(--ink-3); opacity: 0.6;">→</span>
+            <span>Live site</span>
+            <span class="sep">·</span>
+            <span>2026</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Work 4: Kenji Mori -->
+      <a class="work reveal" href="https://consultant-rouge.vercel.app" target="_blank" rel="noopener">
+        <div class="work-cover">
+          <span class="work-num"><em>004</em> / Client Work</span>
+          <svg class="work-cover-svg" viewBox="0 0 600 375" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="consBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f4f1ec"/>
+                <stop offset="1" stop-color="#edeae3"/>
+              </linearGradient>
+            </defs>
+            <!-- 背景全面 -->
+            <rect width="600" height="375" fill="url(#consBg)"/>
+            <!-- NAVバー -->
+            <rect x="0" y="0" width="600" height="40" fill="rgba(244,241,236,0.93)"/>
+            <line x1="0" y1="40" x2="600" y2="40" stroke="#ddd9d2" stroke-width="0.5"/>
+            <text x="32" y="25" font-family="serif" font-size="15" fill="#1a1714" letter-spacing="0.5">森 健二 / Kenji Mori</text>
+            <text x="370" y="24" font-family="JetBrains Mono" font-size="9" fill="#6b6257" letter-spacing="1.5">About</text>
+            <text x="415" y="24" font-family="JetBrains Mono" font-size="9" fill="#6b6257" letter-spacing="1.5">Services</text>
+            <text x="472" y="24" font-family="JetBrains Mono" font-size="9" fill="#6b6257" letter-spacing="1.5">Works</text>
+            <rect x="522" y="12" width="60" height="18" fill="#1a1714"/>
+            <text x="552" y="25" font-family="JetBrains Mono" font-size="8" fill="#f4f1ec" text-anchor="middle" letter-spacing="1">無料相談</text>
+            <!-- eyebrow -->
+            <line x1="32" y1="72" x2="60" y2="72" stroke="#b83232" stroke-width="1.5"/>
+            <text x="66" y="76" font-family="JetBrains Mono" font-size="9" fill="#a09488" letter-spacing="2">Webコンサルタント · フリーランス</text>
+            <!-- メインタイポ：画面いっぱいに -->
+            <text x="24" y="148" font-family="serif" font-weight="400" font-size="76" fill="#1a1714" letter-spacing="-2">売れる</text>
+            <text x="24" y="224" font-family="serif" font-style="italic" font-weight="400" font-size="76" fill="#b83232" letter-spacing="-2">Web</text>
+            <text x="186" y="224" font-family="serif" font-weight="400" font-size="76" fill="#1a1714" letter-spacing="-2">を、</text>
+            <text x="24" y="300" font-family="serif" font-weight="400" font-size="76" fill="#1a1714" letter-spacing="-2">数字で。</text>
+            <!-- 右下：実績数値 -->
+            <line x1="400" y1="250" x2="580" y2="250" stroke="#ddd9d2" stroke-width="0.5"/>
+            <text x="400" y="272" font-family="serif" font-style="italic" font-size="28" fill="#b83232">87%</text>
+            <text x="400" y="288" font-family="JetBrains Mono" font-size="8" fill="#a09488" letter-spacing="1">平均CVR改善率</text>
+            <line x1="400" y1="298" x2="580" y2="298" stroke="#ddd9d2" stroke-width="0.5"/>
+            <text x="400" y="320" font-family="serif" font-style="italic" font-size="28" fill="#1a1714">120+</text>
+            <text x="400" y="336" font-family="JetBrains Mono" font-size="8" fill="#a09488" letter-spacing="1">支援プロジェクト</text>
+          </svg>
+          <div class="work-cover-overlay">
+            <span></span>
+            <span class="work-cta">Open ↗</span>
+          </div>
+        </div>
+        <div class="work-body">
+          <h3 class="work-title">Kenji <span class="accent">Mori</span></h3>
+          <p class="work-desc">大阪のフリーランスWebコンサルタントのLP。ライトトーン・エディトリアルレイアウトで、信頼感と実績を前面に出したプロフェッショナルな設計。</p>
+          <div class="work-tags">
+            <span>HTML</span><span>CSS</span><span>JS</span><span>LP</span><span>BtoB</span>
+          </div>
+          <div class="work-links">
+            <span style="color: var(--ink-3); opacity: 0.6;">→</span>
+            <span>Live site</span>
+            <span class="sep">·</span>
+            <span>2026</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== About ===== -->
+<section class="section" id="about" style="background: var(--bg-2);">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">/ 02 — About</span>
+      <h2 class="section-title">A few <em>words</em></h2>
+    </div>
+    <div class="about reveal">
+      <p class="about-text">
+        I'm a self-taught designer-developer based in Osaka, working at the
+        <em>intersection</em> of typography, code, and slow craft.
+        <br /><br />
+        I gravitate toward editorial interfaces, small tools, and anything where
+        a <em>well-set headline</em> matters as much as the logic behind it.
+      </p>
+      <div class="about-meta">
+        <dl>
+          <dt>Based in</dt><dd>Osaka, Japan</dd>
+          <dt>Stack</dt><dd>HTML · CSS · JS · React · TS · Python · C</dd>
+          <dt>Working on</dt><dd>AI tools, editorial sites</dd>
+          <dt>Interests</dt><dd>Typography, slow web, gaming</dd>
+          <dt>Available</dt><dd>Freelance / select projects</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Services ===== -->
+<section class="services-section" id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">/ 03 — Services</span>
+      <h2 class="section-title">What I <em>do</em></h2>
+    </div>
+
+    <div class="services-list reveal">
+
+      <div class="service-item">
+        <span class="service-index">01</span>
+        <div>
+          <h3 class="service-name">Landing Page <em>/ LP</em></h3>
+          <p class="service-desc">製品・サービスの第一印象を決めるLP。コピーライティングの構造を意識した設計と、読まれるタイポグラフィで、訪問者をアクションに導く。</p>
+          <div class="service-deliverables">
+            <span class="service-deliverable">レスポンシブ対応（PC / SP）</span>
+            <span class="service-deliverable">お問い合わせフォーム設置</span>
+            <span class="service-deliverable">Vercel / Netlify デプロイまで</span>
+          </div>
+          <div class="service-tags" style="margin-top:1rem">
+            <span class="svc-tag filled">HTML</span>
+            <span class="svc-tag filled">CSS</span>
+            <span class="svc-tag filled">JS</span>
+            <span class="svc-tag">React 対応可</span>
+            <span class="svc-tag">納期 5〜10日</span>
+          </div>
+        </div>
+        <div class="service-price">
+          <div class="price-label">Starting at</div>
+          <div class="price-value">¥30,000</div>
+          <div class="price-note">ページ数・機能により<br>変動あり</div>
+        </div>
+      </div>
+
+      <div class="service-item">
+        <span class="service-index">02</span>
+        <div>
+          <h3 class="service-name">Corporate <em>Site</em></h3>
+          <p class="service-desc">会社・個人事業主向けのコーポレートサイト。Aboutから実績、お問い合わせまでを一貫したトーンで設計。SEOの基礎構造も込み。</p>
+          <div class="service-deliverables">
+            <span class="service-deliverable">5ページ前後の構成設計</span>
+            <span class="service-deliverable">Google Analytics 設置</span>
+            <span class="service-deliverable">独自ドメイン対応</span>
+          </div>
+          <div class="service-tags" style="margin-top:1rem">
+            <span class="svc-tag filled">HTML</span>
+            <span class="svc-tag filled">CSS</span>
+            <span class="svc-tag filled">JS</span>
+            <span class="svc-tag">React 対応可</span>
+            <span class="svc-tag">納期 10〜20日</span>
+          </div>
+        </div>
+        <div class="service-price">
+          <div class="price-label">Starting at</div>
+          <div class="price-value">¥60,000</div>
+          <div class="price-note">ページ数・機能により<br>変動あり</div>
+        </div>
+      </div>
+
+      <div class="service-item">
+        <span class="service-index">03</span>
+        <div>
+          <h3 class="service-name">AI Tool <em>/ Web App</em></h3>
+          <p class="service-desc">Claude / OpenAI / Gemini APIを組み込んだブラウザツールやWebアプリの開発。PromptDeckのような、UIとロジックを両立した小規模プロダクトを得意とする。</p>
+          <div class="service-deliverables">
+            <span class="service-deliverable">API連携・プロンプト設計</span>
+            <span class="service-deliverable">React + TypeScript 構成</span>
+            <span class="service-deliverable">ソースコード納品 + デプロイ</span>
+          </div>
+          <div class="service-tags" style="margin-top:1rem">
+            <span class="svc-tag filled">React</span>
+            <span class="svc-tag filled">TypeScript</span>
+            <span class="svc-tag filled">AI API</span>
+            <span class="svc-tag">要件による</span>
+          </div>
+        </div>
+        <div class="service-price">
+          <div class="price-label">Starting at</div>
+          <div class="price-value">¥50,000</div>
+          <div class="price-note">機能規模により<br>要相談</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="services-note reveal">
+      <span class="services-note-label">Note</span>
+      <p class="services-note-text">
+        まずは要件のヒアリングから。小さい相談でも歓迎です。<br>
+        CrowdWorks / Lancers からの依頼も受け付けています。
+      </p>
+      <a href="mailto:shouichi.shikita.4170@gmail.com" class="services-note-cta">Get in touch →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-inner reveal">
+      <p class="contact-eyebrow">/ 04 — Contact</p>
+      <h2 class="contact-title">Let's <em>talk</em>.</h2>
+      <p class="contact-sub">
+        まずはお気軽にご連絡ください。メールの場合は
+        <a href="mailto:shouichi.shikita.4170@gmail.com">shouichi.shikita.4170@gmail.com</a>
+        まで。
+      </p>
+
+      <!-- Formspree: action属性の YOUR_FORM_ID を差し替えてください -->
+      <form
+        class="contact-form"
+        action="https://formspree.io/f/YOUR_FORM_ID"
+        method="POST"
+        id="contactForm"
+      >
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label" for="name">Name <span class="req">*</span></label>
+            <input class="form-input" id="name" name="name" type="text" placeholder="Tanaka Taro" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="email">Email <span class="req">*</span></label>
+            <input class="form-input" id="email" name="email" type="email" placeholder="hello@example.com" required />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="budget">Budget</label>
+          <div class="custom-select" id="budgetSelect">
+            <div class="custom-select-trigger" id="budgetTrigger">
+              <span id="budgetDisplay">予算感を選んでください</span>
+              <span class="custom-select-arrow">↓</span>
+            </div>
+            <div class="custom-select-dropdown" id="budgetDropdown">
+              <div class="custom-select-option" data-value="〜¥50,000">〜¥50,000</div>
+              <div class="custom-select-option" data-value="¥50,000〜¥100,000">¥50,000〜¥100,000</div>
+              <div class="custom-select-option" data-value="¥100,000〜¥300,000">¥100,000〜¥300,000</div>
+              <div class="custom-select-option" data-value="¥300,000〜">¥300,000〜</div>
+              <div class="custom-select-option" data-value="未定 / 相談したい">未定 / 相談したい</div>
+            </div>
+            <input class="custom-select-input" type="hidden" name="budget" id="budgetInput" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="message">Message <span class="req">*</span></label>
+          <textarea class="form-textarea" id="message" name="message" placeholder="プロジェクトの概要、納期、その他ご要望などをお書きください。" required></textarea>
+        </div>
+
+        <div class="form-submit-row">
+          <p class="form-note">
+            通常 1〜2 営業日以内に返信します。<br>
+            CrowdWorks / Lancers からのご依頼も歓迎です。
+          </p>
+          <button class="form-btn" type="submit" id="submitBtn">Send →</button>
+        </div>
+      </form>
+
+      <div class="form-success" id="formSuccess">
+        ✦ &nbsp; Message sent. I'll get back to you within 1–2 business days.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© 2026 Shoichi Shikita</span>
+    <span>Made in Osaka · Hosted on Vercel</span>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(
+  entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.15 }
+);
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Custom budget dropdown
+const budgetSelect   = document.getElementById('budgetSelect');
+const budgetTrigger  = document.getElementById('budgetTrigger');
+const budgetDisplay  = document.getElementById('budgetDisplay');
+const budgetInput    = document.getElementById('budgetInput');
+const budgetOptions  = document.querySelectorAll('#budgetDropdown .custom-select-option');
+
+budgetTrigger.addEventListener('click', (e) => {
+  e.stopPropagation();
+  budgetSelect.classList.toggle('open');
+});
+
+budgetOptions.forEach(opt => {
+  opt.addEventListener('click', () => {
+    const val = opt.dataset.value;
+    budgetInput.value = val;
+    budgetDisplay.textContent = val;
+    budgetTrigger.classList.add('selected');
+    budgetOptions.forEach(o => o.classList.remove('active'));
+    opt.classList.add('active');
+    budgetSelect.classList.remove('open');
+  });
+});
+
+document.addEventListener('click', () => budgetSelect.classList.remove('open'));
+
+// Contact form
+const form = document.getElementById('contactForm');
+const btn  = document.getElementById('submitBtn');
+const success = document.getElementById('formSuccess');
+
+if (form) {
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        form.style.display = 'none';
+        success.classList.add('show');
+      } else {
+        btn.disabled = false;
+        btn.textContent = 'Send →';
+        alert('送信に失敗しました。メールで直接ご連絡ください。');
+      }
+    } catch {
+      btn.disabled = false;
+      btn.textContent = 'Send →';
+      alert('送信に失敗しました。メールで直接ご連絡ください。');
+    }
+  });
+}
+</script>
+</body>
+</html>

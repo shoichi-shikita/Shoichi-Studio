@@ -224,6 +224,9 @@ img, svg { display: block; max-width: 100%; }
 }
 .work:hover { transform: translateY(-4px); border-color: var(--accent); }
 .work-cover { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg); }
+.work-cover-image { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.work:hover .work-cover-image { transform: scale(1.04); }
+.work-cover-screenshot .work-num { top: auto; bottom: 16px; z-index: 1; }
 .work-cover-svg { width: 100%; height: 100%; transition: transform 0.6s ease; }
 .work:hover .work-cover-svg { transform: scale(1.04); }
 .work-cover-overlay {
@@ -827,17 +830,9 @@ img, svg { display: block; max-width: 100%; }
 
       <!-- Work 5: MOD PACK FINDER -->
       <a class="work reveal" href="https://modpack-finder.pages.dev/" target="_blank" rel="noopener">
-        <div class="work-cover">
+        <div class="work-cover work-cover-screenshot">
           <span class="work-num"><em>005</em> / Web App</span>
-          <svg class="work-cover-svg" viewBox="0 0 600 375" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="color: #a9c6a0;">
-            <rect width="600" height="375" fill="#18241b"/>
-            <g fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M300 70 375 111 300 152 225 111Z M225 111v82l75 41 75-41v-82 M300 152v82"/>
-              <path d="m262 91 76 41v82 M337 90l-75 41v82 M225 152l75 41 75-41" opacity=".35"/>
-            </g>
-            <text x="300" y="286" fill="currentColor" text-anchor="middle" font-family="var(--font-serif)" font-style="italic" font-size="34">MOD PACK FINDER</text>
-            <text x="300" y="313" fill="currentColor" text-anchor="middle" font-family="var(--font-mono)" font-size="10" letter-spacing="2">MINECRAFT JAVA EDITION / .MRPACK</text>
-          </svg>
+          <img class="work-cover-image" src="images/modpack-finder.jpg" width="1120" height="700" alt="" loading="lazy" decoding="async" />
           <div class="work-cover-overlay">
             <span class="work-cta">Open ↗</span>
           </div>
@@ -859,18 +854,9 @@ img, svg { display: block; max-width: 100%; }
 
       <!-- Work 6: Le・Ange -->
       <a class="work reveal" href="https://le-ange-ragdoll.netlify.app/" target="_blank" rel="noopener">
-        <div class="work-cover">
+        <div class="work-cover work-cover-screenshot">
           <span class="work-num"><em>006</em> / Website</span>
-          <svg class="work-cover-svg" viewBox="0 0 600 375" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="color: #e1c6ad;">
-            <rect width="600" height="375" fill="#382c2b"/>
-            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M216 163c0-53 38-96 84-96s84 43 84 96v57H216Z" opacity=".35"/>
-              <path d="M251 159l-2-49 34 24c11-4 23-4 34 0l34-24-2 49c6 29-19 47-49 47s-55-18-49-47Z"/>
-              <path d="M273 164h5m44 0h5m-32 13 5 4 5-4m-5 4v5m-41-9-20-4m102 4 20-4"/>
-            </g>
-            <text x="300" y="286" fill="currentColor" text-anchor="middle" font-family="var(--font-serif)" font-style="italic" font-size="34">Le・Ange</text>
-            <text x="300" y="313" fill="currentColor" text-anchor="middle" font-family="var(--font-mono)" font-size="10" letter-spacing="2">RAGDOLL CAT CAFE / TOYONAKA</text>
-          </svg>
+          <img class="work-cover-image" src="images/le-ange.jpg" width="1120" height="700" alt="" loading="lazy" decoding="async" />
           <div class="work-cover-overlay">
             <span class="work-cta">Open ↗</span>
           </div>
